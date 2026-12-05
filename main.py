@@ -8,6 +8,10 @@ import os
 
 ENTRY = "In my defense, it asked 'Are you sure?' \u2014 and at the time, honestly, yes."
 
+# The gate only accepts 1-140 characters of non-blank UTF-8 text; refuse
+# to write anything else rather than submit an entry the scorer rejects.
+assert 1 <= len(ENTRY.strip()) <= 140, "entry must be 1-140 characters"
+
 
 def main() -> None:
     os.makedirs("/output", exist_ok=True)
