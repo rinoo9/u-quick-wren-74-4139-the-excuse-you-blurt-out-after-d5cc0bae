@@ -1,22 +1,27 @@
-"""The excuse you blurt out after wiping production.
+"""Excuse entry: the line you blurt out after missing a deadline.
 
-Writes one line (73 characters) to /output/entry.txt. Deterministic: the
-same line every run, no input, no network, no randomness.
+Writes the excuse to /output/entry.txt. Pure standard library, deterministic.
 """
 
 import os
 
-ENTRY = "In my defense, it asked 'Are you sure?' \u2014 and at the time, honestly, yes."
 
-# The gate only accepts 1-140 characters of non-blank UTF-8 text; refuse
-# to write anything else rather than submit an entry the scorer rejects.
-assert 1 <= len(ENTRY.strip()) <= 140, "entry must be 1-140 characters"
+EXCUSE = "I didn't miss the deadline — I was early for the extension I assumed we all agreed on."
 
 
-def main() -> None:
+def main():
+    if "\n" in EXCUSE:
+        raise ValueError("entry must be a single line")
+    if len(EXCUSE) > 200:
+        raise ValueError("entry exceeds 200 characters")
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
+        handle.write(EXCUSE)
+    with open("/output/entry.txt", "r", encoding="utf-8") as handle:
+        saved = handle.read()
+    if saved != EXCUSE:
+        raise ValueError("written entry does not match the excuse line")
+    print(f"wrote {len(EXCUSE)} characters to /output/entry.txt")
 
 
 if __name__ == "__main__":
